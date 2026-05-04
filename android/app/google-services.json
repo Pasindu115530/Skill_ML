@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1048993246826",
+    "project_id": "skillfinder-7624c",
+    "storage_bucket": "skillfinder-7624c.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1048993246826:android:9c802525a81382d57ee413",
+        "android_client_info": {
+          "package_name": "com.example.skill_finder"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD2wadPtIdkpsupujWvQnRA_k_koyFa2Fw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
