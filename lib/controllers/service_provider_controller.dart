@@ -35,14 +35,18 @@ class ServiceProviderController {
 
     final provider = ServiceProviderModel(
       id: docRef.id,
+      providerId: 'manual_${docRef.id}', // Generate a provider ID
       name: name,
       contactNumber: contactNumber,
       email: email,
       yearsOfExperience: yearsOfExperience,
-      initialRating: initialRating,
-      category: category?.toLowerCase(),
-      createdBy: currentUser?.uid ?? 'unknown',
-      createdAt: DateTime.now(),
+      rating: initialRating,
+      category: category ?? 'General',
+      district: 'Unknown',
+      town: 'Unknown',
+      services: 'General Services',
+      latitude: '0.0',
+      longitude: '0.0',
     );
 
     try {

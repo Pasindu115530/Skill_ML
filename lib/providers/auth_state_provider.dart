@@ -92,30 +92,47 @@ class AuthStateProvider extends ChangeNotifier {
       );
 
       if (user == null) {
-        Logger().w('signInUser: Firebase user is null');
+        Logger().w('signInUser: Auth failed or user is null');
         EasyLoading.dismiss();
         return;
       }
 
-      // Try to fetch user data, but don't block navigation on it
-      final userModel = await UserController().fetchUserData();
-      Logger().i('Fetched userModel: $userModel');
+      Logger().i('Firebase Auth successful for UID: ${user.uid}. Fetching Firestore data...');
 
-      if (userModel != null && context.mounted) {
-        Provider.of<UserProvider>(
-          context,
-          listen: false,
-        ).setUserModel(userModel);
+      // Fetch user data from Firestore
+      final userModel = await UserController().fetchUserData();
+      
+      if (userModel != null) {
+        Logger().i('Fetched userModel: ${userModel.toJson()}');
+        if (context.mounted) {
+          Provider.of<UserProvider>(context, listen: false).setUserModel(userModel);
+        }
+      } else {
+        Logger().w('No user document found in Firestore for UID: ${user.uid}. Creating a default profile...');
+        // If doc is missing, we can create a default one or just use Auth info
+        final defaultUser = UserModel(
+          email: user.email ?? _emailController.text.trim(),
+          name: user.displayName ?? 'New User',
+          uid: user.uid,
+          role: 'User',
+        );
+        await UserController().saveUserData(defaultUser);
+        if (context.mounted) {
+          Provider.of<UserProvider>(context, listen: false).setUserModel(defaultUser);
+        }
       }
 
       if (!context.mounted) return;
 
-      // ✅ Always navigate after successful sign-in
+      EasyLoading.showSuccess('Welcome back!');
+      
+      // Navigate to the main screen (should ideally be MainScreen if you have it)
       Navigator.pushReplacement(
         context,
         MaterialPageRoute(builder: (context) => CategoriesScreen()),
       );
     } catch (e) {
+      Logger().e('Sign in catch block: $e');
       EasyLoading.showError('Sign in failed: $e');
     } finally {
       EasyLoading.dismiss();

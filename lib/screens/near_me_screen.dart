@@ -25,7 +25,7 @@ class _NearMeScreenState extends State<NearMeScreen> {
 
   // Change this to your backend URL. 
   // For Android Emulator, use 10.0.2.2. For iOS/Web/Physical Device, use your computer's IP.
-  final String backendUrl = "http://127.0.0.1:8000/recommend"; 
+  final String backendUrl = "https://skill-ml-1.onrender.com"; 
 
   Future<void> _getCurrentLocation() async {
     bool serviceEnabled;
@@ -279,7 +279,7 @@ class _NearMeScreenState extends State<NearMeScreen> {
                       onTap: () async {
                         // Fetch full provider details from Firestore using the ID
                         final doc = await FirebaseFirestore.instance
-                            .collection('serviceProviders')
+                            .collection('Providers_data')
                             .doc(result['id'].toString())
                             .get();
                         

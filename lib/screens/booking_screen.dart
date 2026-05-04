@@ -193,7 +193,7 @@ class _BookingScreenState extends State<BookingScreen> {
                 ),
               ),
               subtitle: Text(
-                '${widget.provider.initialRating} ★',
+                '${widget.provider.rating} ★',
                 style: TextStyle(
                   color: Colors.grey.shade600,
                   fontSize: 16,

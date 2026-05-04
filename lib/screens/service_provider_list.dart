@@ -14,8 +14,8 @@ class ServiceProviderList extends StatefulWidget {
 class _ServiceProviderListState extends State<ServiceProviderList> {
   Stream<List<ServiceProviderModel>> _providersStream() {
     return FirebaseFirestore.instance
-        .collection('serviceProviders')
-        .where('category', isEqualTo: widget.categoryName.toLowerCase())
+        .collection('Providers_data')
+        .where('Category', isEqualTo: widget.categoryName)
         .snapshots()
         .map(
           (snapshot) => snapshot.docs
@@ -112,7 +112,7 @@ class _ServiceProviderListState extends State<ServiceProviderList> {
                             ),
                             subtitle: Text(p.email),
                             trailing: Text(
-                              p.initialRating.toString(),
+                              p.rating.toString(),
                               style: TextStyle(fontSize: 15),
                             ),
                           ),

@@ -54,19 +54,32 @@ class AuthController {
             .doc(user.uid)
             .get();
 
-        final role = snapshot['role'];
-
-        Logger().d("User Role: $role");
+        if (snapshot.exists) {
+          final data = snapshot.data();
+          final role = data?['role'] ?? 'User';
+          Logger().d("User Role found: $role");
+        } else {
+          Logger().w("User document not found in Firestore for UID: ${user.uid}");
+          // Optionally create the document here if it's missing, 
+          // or just handle it in the provider.
+        }
       }
 
       return user;
     } on FirebaseAuthException catch (e) {
-      if (e.code == 'invalid-credential') {
+      Logger().e("Firebase Auth Error: ${e.code} - ${e.message}");
+      if (e.code == 'invalid-credential' || e.code == 'user-not-found' || e.code == 'wrong-password') {
         CustomDialogs.showErrorSnackBar(
           context,
-          'Please Check your email & password',
+          'Invalid email or password. Please try again.',
         );
+      } else {
+        CustomDialogs.showErrorSnackBar(context, e.message ?? 'Authentication failed');
       }
+      return null;
+    } catch (e) {
+      Logger().e("General Sign In Error: $e");
+      CustomDialogs.showErrorSnackBar(context, 'An unexpected error occurred during sign in.');
       return null;
     }
   }

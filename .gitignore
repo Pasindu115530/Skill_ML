@@ -43,3 +43,7 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+/backend-python/upload.py
+/backend-python/skillfinder-7624c-firebase-adminsdk-fbsvc-a04d77359a.json  
+/backend-python/Final_data.csv
