@@ -25,7 +25,7 @@ class _NearMeScreenState extends State<NearMeScreen> {
 
   // Change this to your backend URL. 
   // For Android Emulator, use 10.0.2.2. For iOS/Web/Physical Device, use your computer's IP.
-  final String backendUrl = "https://skill-ml-1.onrender.com"; 
+  final String backendUrl = "https://skill-ml-1.onrender.com/recommend"; 
 
   Future<void> _getCurrentLocation() async {
     bool serviceEnabled;
